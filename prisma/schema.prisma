@@ -5,8 +5,24 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-enum Role { CUSTOMER COURIER WAREHOUSE ADMIN }
-enum OrderStatus { NEW ACCEPTED PREPARING READY_FOR_PICKUP PICKED_UP DELIVERED CANCELLED }
+
+enum Role {
+  CUSTOMER
+  COURIER
+  WAREHOUSE
+  ADMIN
+}
+
+enum OrderStatus {
+  NEW
+  ACCEPTED
+  PREPARING
+  READY_FOR_PICKUP
+  PICKED_UP
+  DELIVERED
+  CANCELLED
+}
+}
 model User {
   id           String   @id @default(cuid())
   username     String   @unique
