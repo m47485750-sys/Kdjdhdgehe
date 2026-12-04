@@ -10,7 +10,7 @@ import { Server } from "socket.io";
 import { PrismaClient } from "@prisma/client";
 
 const prisma=new PrismaClient();
-const app=express();
+const app=express();app.set("trust proxy", 1);
 const server=http.createServer(app);
 const allowedOrigins=(process.env.CLIENT_ORIGINS||process.env.CLIENT_ORIGIN||"http://localhost:3000").split(",").map(x=>x.trim()).filter(Boolean);
 const io=new Server(server,{cors:{origin:allowedOrigins,methods:["GET","POST","PATCH"]}});
